@@ -5,7 +5,7 @@ random_num = random.randint(1, 100)
 
 # Define the guessing game function
 def guess_game():
-    # Prompt the user to enter a guess
+    # Prompt user to enter a guess
     user_input = input("Please guess a number between 1 and 100: ")
 
     # Check if the input is a digit
@@ -41,4 +41,3 @@ def guess_game():
 
 # Start the game
 guess_game()
-
