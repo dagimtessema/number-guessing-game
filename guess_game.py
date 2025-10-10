@@ -1,11 +1,14 @@
 import random  # Import the random module to generate a random number
 
+
 # Generate a random number between 1 and 100
 random_num = random.randint(1, 100)
 
 # Define the guessing game function
 def guess_game():
-    # Prompt the user to enter a guess
+    # Track number of attempts
+    number_of_attempts=0
+    # Prompt user to enter a guess
     user_input = input("Please guess a number between 1 and 100: ")
 
     # Check if the input is a digit
@@ -21,6 +24,8 @@ def guess_game():
             # If guess is incorrect proceed to the next condition
             elif guess<random_num: # check if guess is lower than the random number
                 print("Wrong guess, try higher.") # Give hint
+                number_of_attempts+=1 # Update number_of_attempts
+                print("Number of attempts: ",number_of_attempts)
                 user_input = input("Please guess a number between 1 and 100: ") # Prompt the user to enter a guess
                 if user_input.isdigit():
                     guess = int(user_input) # update guess with new value and go back to condition 1 of while loop
@@ -29,6 +34,8 @@ def guess_game():
                     break # if input is not a number exit the loop and end the game
             elif guess>random_num: # Check if guess is higher than the random number
                 print("Wrong guess, try lower.")
+                number_of_attempts+=1 # Update number_of_attempts
+                print("Number of attempts: ",number_of_attempts)
                 user_input = input("Please guess a number between 1 and 100: ")
                 if user_input.isdigit():
                     guess = int(user_input)
@@ -41,4 +48,3 @@ def guess_game():
 
 # Start the game
 guess_game()
-
